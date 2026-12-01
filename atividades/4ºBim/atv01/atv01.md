@@ -1,4 +1,4 @@
-# ATIVIDADE 03 — ESPECIFICAÇÃO DE REQUISITOS DE SOFTWARE (SRS)
+# ATIVIDADE 01 — ESPECIFICAÇÃO DE REQUISITOS DE SOFTWARE (SRS)
 ## Sistema de Agendamento de Consultório Médico — Revisão das Etapas 1 e 2
 
 **Disciplina:** Engenharia de Software — TADS · IFPR Campus Cascavel
