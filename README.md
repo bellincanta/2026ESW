@@ -74,4 +74,5 @@ Ao cursar a disciplina, o(a) estudante declara estar ciente deste termo e compro
 - [Atividade 01 - 3º Bim](./atividades/3ºBim/atv01/atv01.md)
 - [Atividade 02 - 3º Bim](./atividades/3ºBim/atv02/atv02.md)
 - [Atividade 01 - 4º Bim](./atividades/4ºBim/atv01/atv01.md)
+- [Atividade 02 - 4º Bim](./atividades/4ºBim/atv02/atv02.md)
 
