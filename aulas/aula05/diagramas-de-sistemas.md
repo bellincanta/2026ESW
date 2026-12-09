@@ -119,7 +119,7 @@ Classes **não trabalham sozinhas**: elas **colaboram** umas com as outras por m
 
 *Figura 3 — Associação nomeada: "Professor leciona para Aluno".*
 
-> **Complemento:** para indicar o **sentido de leitura** do nome, a UML usa um pequeno **triângulo preenchido** (▶) junto ao rótulo — e não a seta de navegabilidade na ponta da linha. Na Figura 3, a seta na extremidade indica *navegabilidade* (Professor conhece Aluno), que é outra coisa.
+> **Complemento:** para indicar o **sentido de leitura** do nome, a UML usa um pequeno **triângulo preenchido** (▶) junto ao rótulo — e não a seta de navegabilidade na ponta da linha. 
 
 ### 3.4 Multiplicidade
 
@@ -380,7 +380,7 @@ Para cada classe, relacione os possíveis atributos. A maioria já aparece no **
 Para cada classe, defina seu relacionamento com as demais: associação (unária ou binária), generalização/especialização, agregação ou composição.
 
 **Passo 4 — Defina as multiplicidades.**
-Estabeleça a multiplicidade de cada relacionamento e **elimine os atributos que podem ser obtidos pelo relacionamento** (ex.: `codChefe` na Figura 12, ou `codCidade` em `Paciente` se já existe a associação com `Cidade`).
+Estabeleça a multiplicidade de cada relacionamento.
 
 ---
 
@@ -595,11 +595,11 @@ Leitura do diagrama:
 
 **Erros comuns**
 
-- Colocar **chaves estrangeiras** como atributos (`codChefe`, `idCidade`) quando já existe o relacionamento;
+- Colocar **chaves estrangeiras** como atributos (`idDepartamento`, `idCidade`) quando já existe o relacionamento;
 - Usar **herança** quando a relação é "tem um" (ex.: `Carro extends Motor`) — prefira **composição/agregação**;
 - Confundir os símbolos: **◆ composição**, **◇ agregação**, **▷ generalização**, **→ navegabilidade**;
 - Colocar o losango do lado da **parte** — ele fica sempre do lado do **todo**;
-- Escrever multiplicidade com três pontos (`0...*`) em vez de dois (`0..*`);
+- Escrever multiplicidade com três pontos (`0..*`) em vez de dois (`0..*`);
 - Criar uma classe para cada **relatório** ou **tela** no modelo de domínio;
 - No diagrama de sequência, enviar mensagens que **não existem como método** na classe de destino;
 - Confundir **estados** (situações: *Aguardando*, *Habilitado*) com **ações** (*Calcular*, *Enviar*) no diagrama de máquina de estados.
