@@ -70,7 +70,7 @@ A visibilidade de atributos e métodos é indicada por um símbolo antes do nome
 | `#` | **Protegida** | A própria classe e suas **subclasses** |
 | `~` | **Pacote** | Classes do mesmo pacote |
 
-> **Complemento:** a visibilidade **de pacote (`~`)** não aparecia nos slides, mas faz parte da UML e corresponde ao acesso *default* do Java. Atenção também: em Java, `protected` permite acesso às subclasses **e** às classes do mesmo pacote — um pouco mais amplo que o `#` da UML.
+> **Complemento:** a visibilidade **de pacote (`~`)** corresponde ao acesso *default* do Java. Atenção também: em Java, `protected` permite acesso às subclasses **e** às classes do mesmo pacote — um pouco mais amplo que o `#` da UML.
 
 ### 2.3 Sintaxe de atributos e métodos
 
