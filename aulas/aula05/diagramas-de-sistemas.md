@@ -336,8 +336,6 @@ A **generalização** identifica **classes-mãe** (superclasses, mais gerais) e 
 
 **Notação:** linha contínua com **ponta de triângulo vazado** (▷), partindo da **subclasse** e apontando para a **superclasse**.
 
-> **Correção em relação à versão anterior dos slides:** os slides diziam apenas "uma seta do lado da classe mais geral". É preciso especificar o **triângulo vazado** — uma seta comum (→) significa *navegabilidade de associação*, outro conceito.
-
 > **Complemento — classes abstratas:** uma superclasse que não deve ser instanciada (ex.: `Pessoa`, com subclasses `PessoaFisica` e `PessoaJuridica`) é uma **classe abstrata**, indicada com o nome em *itálico* ou com `{abstract}`.
 
 ---
