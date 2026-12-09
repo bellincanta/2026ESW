@@ -604,14 +604,6 @@ Leitura do diagrama:
 - No diagrama de sequência, enviar mensagens que **não existem como método** na classe de destino;
 - Confundir **estados** (situações: *Aguardando*, *Habilitado*) com **ações** (*Calcular*, *Enviar*) no diagrama de máquina de estados.
 
-> **Do diagrama ao código:** em equipes atuais, os diagramas costumam ser feitos com ferramentas **texto-para-diagrama**, como **PlantUML** e **Mermaid**, que podem ser versionadas no Git junto com o código e renderizadas no GitHub/GitLab. Exemplo em Mermaid:
->
-> ```mermaid
-> classDiagram
->     Pedido "1" *-- "1..*" ItemPedido : contém
->     Time "1" o-- "1..*" Atleta : possui
->     Pessoa <|-- PessoaFisica
-> ```
 
 ---
 
