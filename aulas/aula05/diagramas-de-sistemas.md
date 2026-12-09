@@ -191,7 +191,6 @@ Na implementação, um objeto **A usa** um objeto **B** chamando um **método p�
 
 *Figura 11 — Associação "Proprietário possui Carro".*
 
-> **Observação sobre a Figura 11:** o método `digirir()` deveria ser `dirigir()`, e a associação está **sem multiplicidade** — por exemplo, `1` do lado de `Proprietario` e `0..*` do lado de `Carro`.
 
 ### 4.2 Associação unária (reflexiva)
 
@@ -201,9 +200,6 @@ Ocorre quando uma classe se relaciona **com ela mesma**, ou seja, instâncias de
 
 *Figura 12 — Associação reflexiva: um funcionário chefia outros funcionários.*
 
-> **Observação sobre a Figura 12:**
-> - A multiplicidade `0...*` (três pontos) está incorreta: o correto é **`0..*`** (dois pontos). Falta também a multiplicidade da outra ponta (`0..1` — cada funcionário tem no máximo um chefe).
-> - O atributo `codChefe` é **redundante**: a informação já vem do relacionamento. Isso é uma "chave estrangeira" do banco de dados vazando para o modelo de classes (ver Passo 4, seção 7.2).
 
 ### 4.3 Da associação ao código (Java)
 
@@ -250,8 +246,6 @@ public class Potencia {
 }
 ```
 
-> **Observação sobre as Figuras 13 e 14:** o método aparece como `apresenta() : void conecta` (texto residual). Além disso, os atributos estão **públicos** (`+`); o ideal é que sejam **privados** (`-`). Desenhar a linha **e** o atributo `saida` ao mesmo tempo é redundante — use **uma** das duas formas, preferencialmente a linha.
-
 ---
 
 ## 5. Agregação e composição
@@ -285,7 +279,6 @@ Relacionamento todo-parte **forte**, em que as partes **não existem independent
 
 *Figura 18 — Composição: um dependente só existe no sistema enquanto o funcionário existir.*
 
-> **Correção em relação à versão anterior dos slides:** os slides afirmavam que "o lado todo deve **sempre** ter multiplicidade 1". Pela UML, a multiplicidade do todo na composição pode ser **`1` ou `0..1`** — o que não pode é ser maior que 1 (a parte não pode pertencer a dois todos ao mesmo tempo).
 
 ### 5.2 Agregação
 
@@ -306,7 +299,6 @@ Relacionamento todo-parte **mais fraco** que a composição — ou seja, que **n
 
 *Figuras 20 e 21 — Agregação: o todo tem multiplicidade `1`; as partes, `1..*`. Se o time acabar, os atletas continuam existindo.*
 
-> **Observação sobre a Figura 20:** o nome da classe deveria estar no **singular**: `Atleta`.
 
 ![Carro ◇— Motor](imagens/22-agregacao-carro-motor.png)
 
@@ -382,7 +374,6 @@ Exemplo (sistema de laboratório de exames):
 | `Cidade`, `UF` | Endereço do paciente/médico |
 | `GrupoExame` | "Cadastrar grupo de exames" |
 
-> **Observação:** nos slides as classes aparecem no plural (*Médicos, Convênios, Cidades, UF's*). Nomes de classe ficam **no singular** — a classe descreve **um** objeto.
 
 **Passo 2 — Defina os atributos.**
 Para cada classe, relacione os possíveis atributos. A maioria já aparece no **documento de requisitos** — volte a ele sempre que tiver dúvidas.
@@ -443,9 +434,6 @@ Mensagens podem ser trocadas entre quaisquer participantes:
 
 *Figuras 27 e 28 — Mensagens: ator–ator, ator–objeto, objeto–objeto e objeto–ator.*
 
-> **Observação sobre a Figura 28:** a legenda interna da primeira linha diz "Mensagens simples entre **ator e objeto**", mas o exemplo é entre **dois objetos** (`Nota_Fiscal` → `Estoque`).
-
-> **Atenção:** mensagens entre **dois atores** (primeira linha da Figura 27) acontecem **fora** do sistema e, por isso, raramente são modeladas — o diagrama de sequência descreve o que o **sistema** faz.
 
 #### Tipos de mensagem
 
@@ -472,7 +460,6 @@ Mensagens podem ser trocadas entre quaisquer participantes:
 
 *Figura 32 — Autochamada (autodelegação).*
 
-> **Complemento — fragmentos combinados:** para representar condições e repetições, a UML usa **quadros** sobre as mensagens: `alt` (se/senão), `opt` (opcional, só "se"), `loop` (repetição) e `par` (paralelo). Exemplo: um `alt` com `[senha válida]` / `[senha inválida]`.
 
 ### 8.3 Estereótipos de análise: *boundary*, *control* e *entity*
 
@@ -490,9 +477,6 @@ Mensagens podem ser trocadas entre quaisquer participantes:
 
 *Figura 34 — Uso dos estereótipos `<<boundary>>` e `<<control>>`.*
 
-> **Observação sobre a Figura 34:** os ícones estão **trocados** em relação aos nomes. *Interface Banco* deveria ter o ícone de **boundary** (círculo com "T") e *Controlador Banco* o ícone de **control** (círculo com seta). O fluxo correto é **Ator → Boundary → Control → Entity**.
-
-> **Complemento:** o estereótipo `<<entity>>` não aparecia nos slides, mas completa o padrão **BCE** (*Boundary–Control–Entity*), de Jacobson. Ele é a origem do padrão **MVC**: *boundary* ≈ *View*, *control* ≈ *Controller*, *entity* ≈ *Model*.
 
 ### 8.4 Exemplo completo — Emitir saldo
 
@@ -505,10 +489,6 @@ Leitura do diagrama:
 2. O sistema **solicita a senha**; o cliente a informa e ela é **validada** em `Conta_Comum`;
 3. O sistema consulta o **saldo** da conta e o devolve ao cliente.
 
-> **Observação sobre a Figura 35:**
-> - Assim como na Figura 34, os ícones de *Controlador Banco* e *Interface Banco* estão **trocados**: o ator deveria falar primeiro com a **interface** (boundary).
-> - O retorno `verdadeiro: int` deveria ser do tipo **`boolean`**, e o retorno `Vendedor: Int` não tem relação com o processo — seria algo como `conta: ContaComum`.
-> - O caminho "senha inválida" não aparece; ele seria modelado com um fragmento `alt`.
 
 ---
 
@@ -520,7 +500,6 @@ A **modelagem dirigida a eventos** mostra como o sistema **reage a eventos** ext
 - O diagrama mostra **estados** e **eventos** que causam transições;
 - Ele **não** mostra o fluxo de dados, mas pode indicar o **processamento** realizado em cada estado.
 
-> **Observação de nomenclatura:** "diagrama de estados" e "diagrama de máquina de estados" são o **mesmo** diagrama — o nome oficial na UML 2 é **máquina de estados**.
 
 ### 9.1 Notação
 
@@ -532,7 +511,6 @@ A **modelagem dirigida a eventos** mostra como o sistema **reage a eventos** ext
 | **Estado inicial** | Círculo **preenchido** (●) |
 | **Estado final** | Círculo preenchido dentro de outro círculo (◉) |
 
-> **Complemento — sintaxe completa da transição:** `evento [condição] / ação`. Ex.: `Iniciar [porta fechada] / ligarMagnetron()`. A condição entre colchetes é chamada de *guarda*.
 
 ### 9.2 Exemplo — forno de micro-ondas
 
@@ -577,7 +555,6 @@ O diagrama de atividades pode modelar:
 - um **processo de negócio** completo (*workflow*);
 - a **modelagem organizacional** para engenharia de processos.
 
-> **Correção em relação à versão anterior dos slides:** os slides diziam que a UML 2.0 "introduziu" os diagramas de atividades. Na verdade, eles **já existiam na UML 1.x** (como um caso especial de máquina de estados). A UML 2.0 **reformulou** sua semântica, baseando-a em **fluxo de tokens** (inspirado em redes de Petri), o que os tornou mais próximos dos diagramas de fluxo de dados.
 
 ### 10.1 Notação
 
